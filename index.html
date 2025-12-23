@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTG Perfumes | Live Your Best Life</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES START --- */
+        :root {
+            --color-green-dark: #023020;
+            --color-green-primary: #0f5132;
+            --color-green-light: #e6f4ea;
+            --color-green-accent: #2ecc71;
+            --color-brown-btn: #78350f;
+            --color-text-main: #111827;
+            --color-text-muted: #6b7280;
+            --color-bg-offwhite: #f9fafb;
+            --color-border: #e5e7eb;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-pill: 999px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--color-text-main); background-color: var(--color-bg-offwhite); line-height: 1.5; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: 0.2s; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        ul { list-style: none; }
+
+        /* HERO SECTION */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #dbeafe 0%, #e0f2fe 40%, #86efac 70%, #22c55e 100%);
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 60px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--color-green-primary); font-family: 'Inter', sans-serif; letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 32px; font-weight: 500; color: #1f2937; }
+        .nav-links li a:hover { color: var(--color-green-primary); }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+
+        .btn { padding: 12px 28px; border-radius: var(--radius-pill); font-weight: 600; transition: 0.3s; }
+        .btn-primary { background: var(--color-green-primary); color: white; }
+        .btn-dark { background: var(--color-green-dark); color: white; padding: 16px 40px; }
+        
+        /* Hero Content */
+        .hero-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 40px 5%;
+        }
+
+        .hero-text { max-width: 500px; z-index: 2; }
+        .hero-text h1 { font-size: 4rem; line-height: 1.1; color: #064e3b; margin-bottom: 2rem; font-family: 'Inter', sans-serif; font-weight: 700; }
+        
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
+            border: 1px solid #10b981; background: rgba(255,255,255,0.4);
+            border-radius: 50px; color: #065f46; font-weight: 600; font-size: 0.9rem; margin-bottom: 24px;
+        }
+
+        .hero-stats { display: flex; gap: 40px; margin-bottom: 40px; }
+        .stat strong { display: block; font-size: 2.5rem; line-height: 1; color: #064e3b; }
+        .stat span { font-size: 0.9rem; color: #374151; }
+
+        .hero-visual { width: 45%; }
+        .hero-img { border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); transform: rotate(-2deg); }
+
+        /* STATS BAR */
+        .stats-bar { background: linear-gradient(90deg, #022c22 0%, #064e3b 100%); color: white; padding: 80px 5%; }
+        .stats-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px; text-align: center;
+        }
+        .stat-card h2 { font-size: 3rem; margin-bottom: 12px; font-weight: 700; }
+
+        /* PRODUCT SECTION */
+        .product-section { padding: 100px 0; background: #f3f4f6; }
+        .product-layout { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+            max-width: 1280px; margin: 0 auto; padding: 0 24px;
+        }
+
+        /* Gallery */
+        .gallery-wrapper { display: flex; flex-direction: column; gap: 20px; }
+        .main-image-frame { aspect-ratio: 1/1; background: #e5e7eb; border-radius: var(--radius-lg); overflow: hidden; }
+        .main-image-frame img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+        
+        .thumbnail-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .thumb { aspect-ratio: 1/1; border-radius: var(--radius-md); overflow: hidden; border: 2px solid transparent; }
+        .thumb.active { border-color: var(--color-green-primary); }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Details & Subscription Card */
+        .stars { color: var(--color-green-accent); font-weight: 700; margin-bottom: 8px; }
+        .product-title { font-size: 2.5rem; color: var(--color-text-main); margin-bottom: 16px; font-family: 'Inter', sans-serif; }
+        
+        .subscription-card {
+            background: white; padding: 30px; border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border); position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-top: 30px;
+        }
+        .pop-badge {
+            position: absolute; top: -1px; left: 0; right: 0;
+            background: var(--color-green-primary); color: white; text-align: center;
+            padding: 8px; font-weight: 600; font-size: 0.9rem;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0; margin-top: -30px;
+        }
+
+        .sub-option {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px; border-bottom: 1px solid var(--color-border); cursor: pointer;
+        }
+        .sub-option:first-of-type { border-top: none; padding-top: 20px;}
+        .sub-option.active .custom-radio { border-color: var(--color-green-primary); }
+        .sub-option.active .custom-radio::after { transform: scale(1); }
+
+        .sub-radio { display: flex; align-items: center; gap: 12px; }
+        .custom-radio {
+            width: 20px; height: 20px; border: 2px solid #d1d5db; border-radius: 50%;
+            position: relative; display: flex; align-items: center; justify-content: center;
+        }
+        .custom-radio::after {
+            content: ''; width: 10px; height: 10px; background: var(--color-green-primary);
+            border-radius: 50%; transform: scale(0); transition: 0.2s;
+        }
+
+        .price-container { text-align: right; }
+        .current-price { font-weight: 700; font-size: 1.1rem; }
+        .old-price { text-decoration: line-through; color: #9ca3af; font-size: 0.9rem; margin-left: 6px; }
+
+        /* Fragrance Selector */
+        .selector-section { margin-top: 24px; }
+        .fragrance-grid { display: flex; gap: 16px; }
+        .fragrance-item {
+            text-align: center; cursor: pointer; border: 2px solid transparent;
+            padding: 6px; border-radius: 8px; transition: 0.2s;
+        }
+        .fragrance-item.selected { background: var(--color-green-light); border-color: var(--color-green-primary); }
+        .fragrance-item img { width: 50px; height: 50px; border-radius: 6px; margin: 0 auto 6px; object-fit: cover;}
+
+        /* Benefits */
+        .benefits-list { margin-top: 24px; font-size: 0.9rem; color: #4b5563; }
+        .benefits-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .check { color: var(--color-green-primary); font-weight: bold; }
+
+        .btn-full { width: 100%; text-align: center; background: var(--color-green-dark); color: white; padding: 18px; margin-top: 20px; }
+
+        /* COLLECTION ACCORDION */
+        .collection-section { background: #e5e5e5; display: flex; flex-wrap: wrap; }
+        .accordion-container { flex: 1; padding: 100px 5%; min-width: 400px; }
+        .collection-image {
+            flex: 1; min-width: 400px; min-height: 600px;
+            background: url('https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1200&q=90') center/cover;
+        }
+        .section-heading { font-size: 2.5rem; color: var(--color-green-dark); margin-bottom: 40px; font-family: 'Inter', sans-serif;}
+
+        .accordion-item { background: white; border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+        .accordion-header {
+            width: 100%; padding: 24px; display: flex; justify-content: space-between;
+            font-weight: 700; font-size: 1.1rem; text-align: left;
+        }
+        .accordion-content { padding: 0 24px 24px; display: none; color: #4b5563; }
+        .accordion-item.open .accordion-content { display: block; }
+
+        /* COMPARISON TABLE */
+        .comparison-section { padding: 80px 5%; background: white; text-align: center; }
+        .table-responsive { overflow-x: auto; margin-top: 40px; }
+        .comp-table { width: 100%; max-width: 1000px; margin: 0 auto; border-collapse: separate; border-spacing: 0; min-width: 700px; }
+        
+        .comp-table th, .comp-table td { padding: 20px; vertical-align: middle; border-bottom: 1px solid #f3f4f6; }
+        .highlight-col { background-color: var(--color-green-light); border-bottom-color: white !important;}
+        .header-rounded-top { border-radius: 16px 16px 0 0; }
+        .header-rounded-bottom { border-radius: 0 0 16px 16px; }
+        
+        .icon-circle {
+            width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .icon-circle.check { border: 2px solid var(--color-green-dark); color: var(--color-green-dark); }
+        .icon-circle.cross { border: 1px solid #9ca3af; color: #9ca3af; }
+
+        /* FOOTER */
+        .site-footer { background: var(--color-green-dark); color: white; padding: 80px 5%; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 60px; justify-content: space-between; }
+        .footer-brand h3 { font-size: 2rem; margin-bottom: 30px; font-family: 'Inter', sans-serif; }
+        .footer-navs { display: flex; gap: 80px; }
+        .f-list a { color: #d1d5db; font-size: 0.95rem; margin-bottom: 12px; display: block; }
+        
+        .social-icons { display: flex; gap: 16px; margin-top: 30px; }
+        .social-icons a {
+            width: 32px; height: 32px; background: white; color: var(--color-green-dark);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+        
+        .subscribe-form { display: flex; gap: 10px; margin-bottom: 16px; margin-top: 20px; }
+        .subscribe-form input { padding: 12px; background: transparent; border: 1px solid #4b5563; color: white; flex: 1; }
+        .subscribe-form button { background: var(--color-brown-btn); color: white; padding: 0 24px; font-weight: 600; }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions { display: none; }
+            .hero-container { flex-direction: column; text-align: center; padding-top: 20px; }
+            .hero-visual { width: 100%; max-width: 400px; margin-top: 40px; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .product-layout { grid-template-columns: 1fr; gap: 40px; }
+            .footer-container { flex-direction: column; }
+            .footer-navs { gap: 40px; }
+            .collection-image { min-height: 300px; }
+        }
+        /* --- CSS STYLES END --- */
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <nav class="navbar">
+            <div class="logo">GTG</div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop <span class="chevron">▼</span></a></li>
+                <li><a href="#">Fragrances</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#shop" class="btn btn-primary">Shop Now</a>
+            </div>
+            <div style="font-size: 24px; display:none;" class="mobile-menu">☰</div>
+        </nav>
+
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="badge">
+                    <span>🏆</span> Awarded the best perfume in the world
+                </div>
+                <h1>Live your best life.</h1>
+                
+                <div class="hero-stats">
+                    <div class="stat"><strong>10x</strong><span>power</span></div>
+                    <div class="stat"><strong>9</strong><span>ingredients</span></div>
+                    <div class="stat"><strong>20K+</strong><span>happy customers</span></div>
+                </div>
+                
+                <a href="#shop" class="btn btn-dark">Shop Now</a>
+            </div>
+            
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1593487568720-92097fb460fb?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHBlcmZ1bWV8ZW58MHx8MHx8fDA%3D" alt="GTG Premium Perfume Bottle" class="hero-img">
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-card"><h2>84%</h2><p>Improvement in mood within 10 minutes of application.</p></div>
+            <div class="stat-card"><h2>78%</h2><p>Users reported longer lasting scent compared to competitors.</p></div>
+            <div class="stat-card"><h2>89%</h2><p>Preferred the bottle design over luxury brands.</p></div>
+            <div class="stat-card"><h2>90%</h2><p>Would recommend GTG to a friend or family member.</p></div>
+        </div>
+    </section>
+
+    <section id="shop" class="product-section">
+        <div class="product-layout">
+            <div class="gallery-wrapper">
+                <div class="main-image-frame">
+                    <img id="currentImage" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=90" alt="Perfume Product">
+                </div>
+                <div class="thumbnail-row">
+                    <button class="thumb active" onclick="updateGallery(this, 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=90')">
+                        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=150&q=60">
+                    </button>
+                    <button class="thumb" onclick="updateGallery(this, 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=90')">
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=150&q=60">
+                    </button>
+                    <button class="thumb" onclick="updateGallery(this, 'https://static.vecteezy.com/system/resources/thumbnails/041/332/167/small/transparent-bottle-of-women-s-perfume-or-on-pastel-background-with-garden-delicate-lilies-presentation-of-a-floral-fragrance-top-view-a-copy-space-photoauto=format&fit=crop&w=800&q=90')">
+                        <img src="https://static.vecteezy.com/system/resources/thumbnails/041/332/167/small/transparent-bottle-of-women-s-perfume-or-on-pastel-background-with-garden-delicate-lilies-presentation-of-a-floral-fragrance-top-view-a-copy-space-photo.jpg">
+                    </button>
+                    <button class="thumb" onclick="updateGallery(this, 'https://images.unsplash.com/photo-1595535373192-fc04375b9672?auto=format&fit=crop&w=800&q=90')">
+                        <img src="https://images.unsplash.com/photo-1635796436337-50481b9fa2ad?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGVyZnVtZSUyMHBob3Rvc2hvb3R8ZW58MHx8MHx8fDA%3D">
+                    </button>
+                </div>
+            </div>
+
+            <div class="details-wrapper">
+                <div class="stars">★★★★★ <span style="font-weight:400; color:#6b7280; font-size:0.9rem;">4.7 (999+ reviews)</span></div>
+                <h2 class="product-title">GTG Perfumes</h2>
+                <p style="color:#6b7280; margin-bottom:32px;">Experience the timeless allure backed by modern artistry, captured in every bottle of our fragrance.</p>
+
+                <div class="subscription-card">
+                    <div class="pop-badge">Most Popular</div>
+                    
+                    <label class="sub-option active" onclick="selectPlan('single')">
+                        <div class="sub-radio">
+                            <span class="custom-radio"></span> <span style="font-weight:600;">Single Subscription</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="current-price">$99.99</span> <span class="old-price">$146</span>
+                        </div>
+                    </label>
+
+                    <div class="selector-section">
+                        <span style="font-size:0.85rem; font-weight:600; color:#4b5563; display:block; margin-bottom:12px;">Choose a Fragrance</span>
+                        <div class="fragrance-grid">
+                            <div class="fragrance-item selected" onclick="selectFragrance(this)">
+                                <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=100&q=60">
+                                <span style="font-size:0.75rem; font-weight:500;">Original</span>
+                            </div>
+                            <div class="fragrance-item" onclick="selectFragrance(this)">
+                                <img src="https://static.vecteezy.com/system/resources/thumbnails/041/332/167/small/transparent-bottle-of-women-s-perfume-or-on-pastel-background-with-garden-delicate-lilies-presentation-of-a-floral-fragrance-top-view-a-copy-space-photo.jpg">
+                                <span style="font-size:0.75rem; font-weight:500;">Lily</span>
+                            </div>
+                            <div class="fragrance-item" onclick="selectFragrance(this)">
+                                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=100&q=60">
+                                <span style="font-size:0.75rem; font-weight:500;">Rose</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="benefits-list">
+                        <li><span class="check">✔</span> 1 Bottle Shipped Monthly</li>
+                        <li><span class="check">✔</span> <b>Free</b> Sampler For All Fragrances</li>
+                        <li><span class="check">✔</span> <b>50% OFF Shipping</b></li>
+                        <li><span class="check">✔</span> 28 Day Money Back Guarantee*</li>
+                    </ul>
+
+                    <label class="sub-option" onclick="selectPlan('double')">
+                        <div class="sub-radio">
+                            <span class="custom-radio"></span> <span style="font-weight:600;">Double Subscription</span>
+                        </div>
+                        <div class="price-container">
+                            <span class="current-price">$169.99</span> <span class="old-price">$292</span>
+                        </div>
+                    </label>
+
+                    <button class="btn btn-full">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collection-section">
+        <div class="accordion-container">
+            <h2 class="section-heading">Our Collection</h2>
+            <div class="accordion-item open">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Signature Scents</span> <span>−</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Discover our curated line of signature perfumes, designed to become your daily companion.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Seasonal Blends</span> <span>+</span>
+                </button>
+                <div class="accordion-content">
+                    <p>Limited edition fragrances that capture the essence of the changing seasons.</p>
+                </div>
+            </div>
+        </div>
+        <div class="collection-image"></div>
+    </section>
+
+    <section class="comparison-section">
+        <h2 class="section-heading" style="text-align:center;">Why GTG is the #1 Choice</h2>
+        <div class="table-responsive">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:left; width:25%; font-size:1.2rem;">Qualities</th>
+                        <th class="highlight-col header-rounded-top">
+                            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=60&q=60" style="width:50px; border-radius:8px; margin:0 auto;">
+                            <div style="margin-top:5px; font-weight:700;">GTG</div>
+                        </th>
+                        <th>Arose</th>
+                        <th>Bella</th>
+                        <th>Daisies</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left; font-weight:600; color:#4b5563;">Potency Concentration</td>
+                        <td class="highlight-col">10x</td>
+                        <td>1x</td>
+                        <td>1x</td>
+                        <td>10x</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600; color:#4b5563;">Longevity</td>
+                        <td class="highlight-col"><div class="icon-circle check">✓</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle check">✓</div></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600; color:#4b5563;">Silage</td>
+                        <td class="highlight-col"><div class="icon-circle check">✓</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle check">×</div></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600; color:#4b5563;">Blend and Harmony</td>
+                        <td class="highlight-col"><div class="icon-circle check">✓</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle check">×</div></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600; color:#4b5563;">Skin Compatibility</td>
+                        <td class="highlight-col"><div class="icon-circle check">✓</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle check">×</div></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600; color:#4b5563;">Scent Profile</td>
+                        <td class="highlight-col"><div class="icon-circle check">✓</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle check">×</div></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600; color:#4b5563;">Price vs. Quality</td>
+                        <td class="highlight-col header-rounded-bottom"><div class="icon-circle check">✓</div></td>
+                        <td><div class="icon-circle check">✓</div></td>
+                        <td><div class="icon-circle cross">×</div></td>
+                        <td><div class="icon-circle check">✓</div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div style="flex:1;">
+                <h3>GTG</h3>
+                <div class="footer-navs">
+                    <div class="f-list">
+                        <a href="#">Home</a>
+                        <a href="#">Shop</a>
+                        <a href="#">Fragrances</a>
+                    </div>
+                    <div class="f-list">
+                        <a href="#">About Us</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a href="#">f</a><a href="#">in</a><a href="#">X</a>
+                </div>
+            </div>
+            <div style="flex:1; max-width:400px;">
+                <h4>Join our newsletter</h4>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+        
+        // 1. Gallery
+        function updateGallery(thumbnail, newSrc) {
+            const mainImage = document.getElementById('currentImage');
+            mainImage.style.opacity = '0.5';
+            setTimeout(() => {
+                mainImage.src = newSrc;
+                mainImage.style.opacity = '1';
+            }, 200);
+            document.querySelectorAll('.thumb').forEach(thumb => thumb.classList.remove('active'));
+            thumbnail.classList.add('active');
+        }
+
+        // 2. Subscription Plan
+        function selectPlan(planType) {
+            const options = document.querySelectorAll('.sub-option');
+            options.forEach(opt => opt.classList.remove('active'));
+            if (planType === 'single') options[0].classList.add('active');
+            else options[1].classList.add('active');
+        }
+
+        // 3. Fragrance
+        function selectFragrance(element) {
+            document.querySelectorAll('.fragrance-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        // 4. Accordion
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('open');
+                el.querySelector('.accordion-header span:last-child').innerText = '+';
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                header.querySelector('.accordion-header span:last-child').innerText = '−';
+            }
+        }
+    </script>
+</body>
+</html>
